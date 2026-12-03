@@ -14,7 +14,8 @@ verifie que ce classement est fiable :
 Avertissements (sans echec) : PDF sans TrimBox explicite, PDF sans JPG, JPG sans PDF.
 Code de sortie : 0 si tout est coherent, 1 s'il y a au moins une erreur.
 
-Usage : python3 scripts/check_label_formats.py          (necessite : pip install pypdf)
+Usage : python3 scripts/check_label_formats.py [dossier_public]   (necessite : pip install pypdf)
+        dossier_public contient labels/ et labels-pdf/ (par defaut : public/ du depot).
 """
 import re
 import sys
@@ -25,7 +26,8 @@ try:
 except ImportError:
     sys.exit("pypdf est requis : pip install pypdf")
 
-PUBLIC = Path(__file__).resolve().parent.parent / "public"
+# Dossier "public" : premier argument, sinon celui du depot.
+PUBLIC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "public"
 PT_PER_IN = 72
 TOLERANCE_IN = 0.05
 # dossier -> (largeur po, hauteur po, libelle)
@@ -51,6 +53,9 @@ def files(kind, ext):
 
 pdfs = files("labels-pdf", "pdf")
 jpgs = files("labels", "jpg")
+
+if not pdfs and not jpgs:
+    errors.append(f"Aucun fichier trouve dans {PUBLIC} (attendu : labels/ et labels-pdf/ avec sous-dossiers 2_25 et 3_25)")
 
 # 4. fichiers a plat
 for kind, ext in (("labels", "jpg"), ("labels-pdf", "pdf")):

@@ -108,3 +108,7 @@ Action TI : ajouter cette référence à la liste d'étiquettes de Power Apps (s
 - Fonction exacte de Power Apps : simple consultation des étiquettes, saisie de commande, ou génération du PDF imprimeur ?
 - Source de données de la liste d'étiquettes (SharePoint, Dataverse, Excel) et mode d'accès aux fichiers du dépôt (URL GitHub Pages, serveur nginx, autre).
 - Un export de l'application (.msapp ou solution) permettrait d'indiquer les formules exactes à modifier.
+
+## 9. Format affiché sur les fiches (ajout du 2026-12-03)
+
+Le format de l'étiquette affiché sur les fiches de l'application web est déterminé par le dossier du fichier : `3_25` donne 2 x 3,25 po, `2_25` donne 2 x 2,25 po. Priorité : dossier, puis catégorie détectée dans le PDF, puis suffixe du nom. Le script `scripts/check_label_formats.py` vérifie que chaque dossier correspond à la TrimBox des PDF (422 PDF examinés, 0 erreur) et que le suffixe et le dossier concordent. Il est exécuté avant le build du déploiement. Dans le paquet, il est dans `04_outils/` et accepte en argument le dossier qui contient `labels` et `labels-pdf`.
